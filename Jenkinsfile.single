@@ -164,6 +164,7 @@ spec:
     stage('Register artifact and deployment in Unify') {
       when { expression { params.DEPLOY != false && env.UNIFY_RUN_ID } }
       steps {
+        catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE', message: 'Unify deployment registration failed (does environment Develop exist in Unify?)') {
         container('maven') {
           script {
             def unify = load 'unify-integration.groovy'
@@ -174,6 +175,7 @@ spec:
               name: 'docker-image', url: "https://${env.REGISTRY}/${env.APP_NAME}:${env.IMAGE_TAG}",
               version: env.IMAGE_TAG, type: 'container', label: "snyk,${env.BRANCH_LABEL}", artifactId: artifactId])
           }
+        }
         }
       }
     }
