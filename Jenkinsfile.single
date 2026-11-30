@@ -68,6 +68,7 @@ spec:
     IMAGE_TAG       = "${env.BRANCH_LABEL.replaceAll('[^A-Za-z0-9_.-]', '-')}-${env.BUILD_NUMBER}"
     UNIFY_API_BASE  = 'https://api.cloudbees.io'
     DEPLOY_NS       = 'snyk-demo-single'
+    UNIFY_ENVIRONMENT = 'synk-single-dev'
   }
   stages {
     stage('Build and test') {
@@ -171,7 +172,7 @@ spec:
             def artifactId = unify.registerArtifact(env.UNIFY_COMPONENT_ID, env.UNIFY_RUN_ID, [
               name: 'docker-image', url: "https://${env.REGISTRY}/${env.APP_NAME}:${env.IMAGE_TAG}",
               version: env.IMAGE_TAG, type: 'container', label: "snyk,${env.BRANCH_LABEL}"])
-            unify.registerDeployment(env.UNIFY_COMPONENT_ID, env.UNIFY_RUN_ID, 'Develop', [
+            unify.registerDeployment(env.UNIFY_COMPONENT_ID, env.UNIFY_RUN_ID, env.UNIFY_ENVIRONMENT, [
               name: 'docker-image', url: "https://${env.REGISTRY}/${env.APP_NAME}:${env.IMAGE_TAG}",
               version: env.IMAGE_TAG, type: 'container', label: "snyk,${env.BRANCH_LABEL}", artifactId: artifactId])
           }
