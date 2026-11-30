@@ -5,14 +5,14 @@ name: snyk-single-pipeline
 # Runs the Jenkins pipeline of this repo on the CloudBees CI controller (crumb + buildWithParameters), polls the stage
 # status through wfapi (same approach as the IGS income and sample-spring-boot-app workflows), then publishes an
 # evidence item with the result, the stage table and the Snyk counts from the archived snyk.json.
-# Jobs run on the edge runner (label anup-sp-1 = mac-docker-runner-sp-1).
+# Jobs run on the edge runner with label anup-sp-2 (user request; label not yet verified to exist).
 # Secrets needed in Unify: CBCI_USER and CBCI_TOKEN (Jenkins API login). No other secrets.
 on:
   workflow_dispatch:
 
 jobs:
   jenkins:
-    runs-on: anup-sp-1
+    runs-on: anup-sp-2
     outputs:
       build_number: ${{ steps.build.outputs.build_number }}
       build_result: ${{ steps.build.outputs.build_result }}
@@ -78,7 +78,7 @@ jobs:
           exit 1
 
   evidence:
-    runs-on: anup-sp-1
+    runs-on: anup-sp-2
     needs: jenkins
     steps:
       - name: Publish security evidence
