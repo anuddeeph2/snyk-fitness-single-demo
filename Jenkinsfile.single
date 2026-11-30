@@ -52,15 +52,15 @@ spec:
     timeout(time: 40, unit: 'MINUTES')
   }
   parameters {
-    string(name: 'BRANCH', defaultValue: 'feature/snyk-e2e', description: 'Branch label used for naming and Unify')
+    string(name: 'BRANCH', defaultValue: 'feature/snyk-single', description: 'Branch label used for naming and Unify')
     booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Run the Helm deploy stage')
     string(name: 'SNYK_ORG', defaultValue: 'analla', description: 'Snyk organization slug')
-    string(name: 'COMPONENT_ID', defaultValue: '89b63eee-6235-4cd9-8876-ad5821301bb1', description: 'Unify component id')
+    string(name: 'COMPONENT_ID', defaultValue: '88ecdfce-bdea-48dc-99a6-ac61a0ad34f3', description: 'Unify component id')
   }
   environment {
-    BRANCH_LABEL    = "${params.BRANCH ?: 'feature/snyk-e2e'}"
+    BRANCH_LABEL    = "${params.BRANCH ?: 'feature/snyk-single'}"
     SNYK_ORG        = "${params.SNYK_ORG ?: 'analla'}"
-    UNIFY_COMPONENT_ID = "${params.COMPONENT_ID ?: '89b63eee-6235-4cd9-8876-ad5821301bb1'}"
+    UNIFY_COMPONENT_ID = "${params.COMPONENT_ID ?: '88ecdfce-bdea-48dc-99a6-ac61a0ad34f3'}"
     APP_NAME        = 'snyk-fitness-single'
     UNIFY_TOKEN     = credentials('cloudbees-unify-api-token')
     SNYK_TOKEN      = credentials('snyk-token')
